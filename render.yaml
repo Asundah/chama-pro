@@ -13,11 +13,11 @@ services:
       - key: DEBUG
         value: 'false'
       - key: ALLOWED_HOSTS
-        value: chamapro.onrender.com
+        value: chamapro-zu87.onrender.com
       - key: CSRF_TRUSTED_ORIGINS
-        value: https://chamapro.onrender.com
+        value: https://chamapro-zu87.onrender.com
       - key: SITE_URL
-        value: https://chamapro.onrender.com
+        value: https://chamapro-zu87.onrender.com
       - key: DATABASE_URL
         sync: false          # set manually in Render dashboard (Neon pooled URL)
       - key: EMAIL_BACKEND
