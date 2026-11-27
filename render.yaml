@@ -1,6 +1,7 @@
 services:
   - type: web
     name: chamapro
+    plan: free
     rootDir: chamapro
     env: python
     buildCommand: "./build.sh"
