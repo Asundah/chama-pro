@@ -1,0 +1,17 @@
+Django==6.0
+django-allauth
+django-crispy-forms
+crispy-bootstrap5
+django-filter
+django-widget-tweaks
+djangorestframework
+django-ckeditor
+django-taggit
+python-decouple
+dj-database-url
+psycopg2-binary
+gunicorn
+whitenoise
+requests
+pillow
+sentry-sdk

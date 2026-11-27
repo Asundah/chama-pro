@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: chamapro
+    rootDir: chamapro
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn chamapro.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: 'false'
+      - key: ALLOWED_HOSTS
+        value: chamapro.onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://chamapro.onrender.com
+      - key: SITE_URL
+        value: https://chamapro.onrender.com
+      - key: DATABASE_URL
+        sync: false          # set manually in Render dashboard (Neon pooled URL)
+      - key: EMAIL_BACKEND
+        value: django.core.mail.backends.smtp.EmailBackend
+      - key: EMAIL_HOST
+        value: smtp.gmail.com
+      - key: EMAIL_PORT
+        value: '587'
+      - key: EMAIL_USE_TLS
+        value: 'True'
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: DEFAULT_FROM_EMAIL
+        value: noreply@chamapro.co.ke
+      - key: MPESA_CONSUMER_KEY
+        sync: false
+      - key: MPESA_CONSUMER_SECRET
+        sync: false
+      - key: MPESA_SHORTCODE
+        sync: false
+      - key: MPESA_PASSKEY
+        sync: false
+      - key: MPESA_CALLBACK_URL
+        value: https://chamapro.onrender.com/payments/mpesa/callback/
